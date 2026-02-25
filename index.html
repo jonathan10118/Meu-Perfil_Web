@@ -1,0 +1,46 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>perfil do aluno</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>dados do aluno</h1>
+   
+    <div class="card" id="perfil"></div>
+    <div class="card" id="endereco"></div>
+    <div class="card" id="escolaridade"></div>
+
+        <script>
+            async function carregarDados() {
+                const perfilReq = fetch('http://localhost:3000/alunos');
+               
+                const[perfilRes] = await Promise.all([perfilReq]);
+
+                const perfil = await perfilRes.json();
+                
+                document.getElementById('perfil').innerHTML = `
+                <h2>Perfil</h2>
+                <p>${perfil.nome}</p>
+                <p>${perfil.idade}</p>
+                `;
+
+            }
+
+            carregarDados();
+        </script>
+
+    </body>
+</html>
